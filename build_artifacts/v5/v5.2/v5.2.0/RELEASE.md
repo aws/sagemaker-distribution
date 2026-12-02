@@ -66,9 +66,9 @@ sagemaker-studio-cli|1.0.7|1.0.7
 sagemaker-studio-dataengineering-extensions|1.3.16|1.3.16
 sagemaker-studio-dataengineering-sessions|1.3.29|1.3.29
 seaborn|0.13.2|0.13.2
-strands-agents|0.3.0|0.3.0
+strands-agents|1.68.0|1.68.0
 strands-agents-mcp-server|0.4.0|0.4.0
-strands-agents-tools|0.1.9|0.1.9
+strands-agents-tools|0.9.0|0.9.0
 supervisor|4.3.0|4.3.0
 tensorflow|2.21.0|2.21.0
 toolkit-for-ray-on-sagemaker-ai|1.0.3|1.0.3
