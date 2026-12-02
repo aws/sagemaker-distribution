@@ -33,6 +33,9 @@ libexpat|2.9.0|2.11.0|minor
 ca-certificates|2026.10.23|2026.11.20|minor
 certifi|2026.10.23|2026.11.20|minor
 accelerate|1.15.0|1.16.0|minor
+libfreetype6|2.14.3|2.15.0|minor
+libfreetype|2.14.3|2.15.0|minor
+freetype|2.14.3|2.15.0|minor
 narwhals|2.28.0|2.30.0|minor
 argon2-cffi-bindings|26.1.0|26.2.0|minor
 tornado|6.5.10|6.6.1|minor
@@ -45,7 +48,6 @@ babel|2.18.0|2.19.0|minor
 expat|2.9.0|2.11.0|minor
 fonttools|4.68.0|4.69.1|minor
 google-auth|2.62.1|2.63.1|minor
-google-api-core|2.29.0|2.33.0|minor
 threadpoolctl|3.7.0|3.8.0|minor
 python-slugify|9.1.3|9.2.0|minor
 markdown-it-py|4.2.0|4.3.0|minor
@@ -69,10 +71,9 @@ email_validator|2.3.0|2.4.0|minor
 uvloop|0.22.1|0.23.0|minor
 sse-starlette|3.6.0|3.7.1|minor
 uncalled-for|0.4.0|0.6.3|minor
-google-cloud-bigquery-core|3.47.0|3.18.0|minor
 jiter|0.18.0|0.19.0|minor
 jsonpatch|1.33|1.48|minor
-langsmith|0.14.17|0.16.4|minor
+langsmith|0.14.17|0.16.6|minor
 mdit-py-plugins|0.6.1|0.7.0|minor
 prettytable|3.18.0|3.19.0|minor
 param|2.4.2|2.5.0|minor
@@ -86,7 +87,6 @@ sagemaker-core|2.28.0|2.31.0|minor
 sagemaker-train|1.26.0|1.31.0|minor
 sagemaker-serve|1.26.0|1.31.0|minor
 sagemaker-mlops|1.26.0|1.29.0|minor
-sqlalchemy-bigquery|1.17.3|1.16.0|minor
 sqlglot|30.29.0|30.36.0|minor
 slack-sdk|3.46.0|3.48.0|minor
 llvm-openmp|23.1.5|23.1.7|patch
@@ -128,9 +128,3 @@ opentelemetry-semantic-conventions|0.66b1|0.66b2|
 opentelemetry-exporter-prometheus|0.66b1|0.66b3|
 opentelemetry-instrumentation|0.66b1|0.66b2|
 opentelemetry-instrumentation-threading|0.66b1|0.66b2|
-
-### Removed
-
-Package | Last Version
----|---
-google-api-core-grpc|2.29.0
