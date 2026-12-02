@@ -73,5 +73,5 @@ strands-agents-tools|0.1.9|0.1.9
 supervisor|4.3.0|4.3.0
 tensorflow|2.19.1|2.19.1
 toolkit-for-ray-on-sagemaker-ai|1.0.3|1.0.3
-uv|0.13.9|0.13.9
+uv|0.13.10|0.13.10
 py-xgboost-cpu| |2.1.4
