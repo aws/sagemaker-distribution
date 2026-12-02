@@ -36,6 +36,9 @@ libexpat|2.9.0|2.11.0|minor
 ca-certificates|2026.10.23|2026.11.20|minor
 certifi|2026.10.23|2026.11.20|minor
 accelerate|1.15.0|1.16.0|minor
+libfreetype6|2.14.3|2.15.0|minor
+libfreetype|2.14.3|2.15.0|minor
+freetype|2.14.3|2.15.0|minor
 narwhals|2.28.0|2.30.0|minor
 argon2-cffi-bindings|26.1.0|26.2.0|minor
 tornado|6.5.10|6.6.1|minor
@@ -73,7 +76,7 @@ sse-starlette|3.6.0|3.7.1|minor
 uncalled-for|0.4.0|0.6.3|minor
 jiter|0.18.0|0.19.0|minor
 jsonpatch|1.33|1.48|minor
-langsmith|0.14.17|0.16.4|minor
+langsmith|0.14.17|0.16.6|minor
 mdit-py-plugins|0.6.1|0.7.0|minor
 prettytable|3.18.0|3.19.0|minor
 param|2.4.2|2.5.0|minor
