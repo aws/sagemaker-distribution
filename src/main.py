@@ -30,6 +30,7 @@ from package_report import (
     generate_package_staleness_report,
 )
 from release_notes_generator import generate_release_notes
+from runtime_eol_report import generate_runtime_eol_report
 from utils import (
     get_dir_for_version,
     get_match_specs,
@@ -561,6 +562,17 @@ def get_arg_parser():
         "--target-patch-version",
         required=True,
         help="Specify the target patch version for which the package dependency report needs to be generated.",
+    )
+    runtime_eol_parser = subparsers.add_parser(
+        "generate-runtime-eol-report",
+        help="Generates an end-of-life report for the foundation runtimes (Python, Node.js, OpenSSL, NumPy, base OS) "
+        "in the given image version.",
+    )
+    runtime_eol_parser.set_defaults(func=generate_runtime_eol_report)
+    runtime_eol_parser.add_argument(
+        "--target-patch-version",
+        required=True,
+        help="Specify the target patch version for which the runtime end-of-life report needs to be generated.",
     )
     package_release_parser = subparsers.add_parser(
         "generate-version-release-note",
