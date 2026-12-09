@@ -1,0 +1,103 @@
+# Change log: 5.1.3 (cpu)
+
+This page lists all package changes since the previous release (5.1.2).
+
+## Direct dependencies
+
+> [!NOTE]
+> These packages are explicitly included in the image. Their updates follow SageMaker Distribution's [versioning strategy](https://github.com/aws/sagemaker-distribution#versioning-strategy).
+
+### Changed
+
+Package | Previous Version | Current Version | Change Type
+---|---|---|---
+fastapi|0.165.0|0.165.2|patch
+langchain-openai|1.8.5|1.8.8|patch
+sagemaker-code-editor|1.10.5|1.10.8|patch
+
+## Indirect dependencies
+
+> [!NOTE]
+> These packages are pulled in automatically to satisfy the requirements of the direct dependencies. Their versions may vary between releases.
+
+### Changed
+
+Package | Previous Version | Current Version | Change Type
+---|---|---|---
+libpq|18.7|19.0|major
+graphviz|14.1.2|12.0.0|major
+idna|3.20|3.21|minor
+jupyterlab_server|2.28.1|2.29.0|minor
+pyopenssl|26.4.0|26.5.1|minor
+libfreetype6|2.14.3|2.15.0|minor
+libfreetype|2.14.3|2.15.0|minor
+freetype|2.14.3|2.15.0|minor
+libcups|2.3.3|2.4.20|minor
+google-api-core|2.44.0|2.46.0|minor
+virtualenv|21.15.14|21.16.0|minor
+regex|2026.11.30|2026.12.6|minor
+bcrypt|5.0.0|5.1.0|minor
+cyclopts|5.5.3|5.7.3|minor
+databricks-sdk|0.171.0|0.173.0|minor
+google-api-core-grpc|2.44.0|2.46.0|minor
+google-cloud-core|2.8.0|2.9.0|minor
+ml_dtypes|0.6.0|0.7.0|minor
+langchain-core|1.8.5|1.9.2|minor
+snowballstemmer|3.1.1|3.2.1|minor
+sqlalchemy-bigquery|1.17.3|1.19.0|minor
+sqlglot|30.35.0|30.38.0|minor
+slack-sdk|3.48.0|3.49.0|minor
+slack-bolt|1.30.0|1.31.0|minor
+llvm-openmp|23.1.6|23.1.7|patch
+liblzma|5.8.3|5.8.5|patch
+filelock|4.3.2|4.3.3|patch
+hf-xet|1.8.0|1.8.2|patch
+krb5|1.22.2|1.22.3|patch
+tornado|6.6.1|6.6.2|patch
+soupsieve|4.1.3|4.1.4|patch
+wcwidth|0.9.5|0.9.6|patch
+authlib|1.9.10|1.9.11|patch
+libdrm|2.4.129|2.4.134|patch
+libxkbcommon|1.13.2|1.13.3|patch
+qt6-main|6.12.0|6.12.1|patch
+pyside6|6.12.0|6.12.1|patch
+google-auth|2.63.1|2.63.3|patch
+smart_open|10.0.1|10.0.3|patch
+python-discovery|1.9.9|1.9.10|patch
+python-slugify|9.2.0|9.2.1|patch
+fastcore|2.3.12|2.3.19|patch
+python-fasthtml|0.15.1|0.15.2|patch
+fastdownload|0.0.8|0.0.9|patch
+preshed|3.0.13|3.0.16|patch
+smart-open|10.0.1|10.0.3|patch
+fastapi-core|0.165.0|0.165.2|patch
+pydantic-settings|2.16.3|2.16.4|patch
+uncalled-for|0.6.3|0.6.4|patch
+google-crc32c|1.9.0|1.9.1|patch
+google-cloud-bigquery-core|3.47.0|3.47.1|patch
+langsmith|0.16.4|0.16.9|patch
+mmh3|5.3.1|5.3.2|patch
+psycopg2|2.9.12|2.9.13|patch
+psycopg2-binary|2.9.12|2.9.13|patch
+pymssql|2.4.6|2.4.7|patch
+opentelemetry-exporter-prometheus|0.66b2|0.66b3|
+
+### New
+
+Package | Version
+---|---
+gtk2|2.24.33
+libstdcxx-ng|16.2.0
+
+### Removed
+
+Package | Last Version
+---|---
+hicolor-icon-theme|0.17
+adwaita-icon-theme|51.0
+at-spi2-core|2.40.3
+at-spi2-atk|2.38.0
+epoxy|1.5.10
+glib-tools|2.90.2
+xorg-libxinerama|1.1.6
+gtk3|3.24.52
