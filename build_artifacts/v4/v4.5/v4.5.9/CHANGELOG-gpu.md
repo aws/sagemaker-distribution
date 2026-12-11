@@ -1,0 +1,92 @@
+# Change log: 4.5.9 (gpu)
+
+This page lists all package changes since the previous release (4.5.8).
+
+## Direct dependencies
+
+> [!NOTE]
+> These packages are explicitly included in the image. Their updates follow SageMaker Distribution's [versioning strategy](https://github.com/aws/sagemaker-distribution#versioning-strategy).
+
+### Changed
+
+Package | Previous Version | Current Version | Change Type
+---|---|---|---
+amazon_sagemaker_sql_editor|0.2.8|0.2.9|patch
+sagemaker-studio-dataengineering-sessions|1.3.29|1.3.30|patch
+
+## Indirect dependencies
+
+> [!NOTE]
+> These packages are pulled in automatically to satisfy the requirements of the direct dependencies. Their versions may vary between releases.
+
+### Changed
+
+Package | Previous Version | Current Version | Change Type
+---|---|---|---
+filelock|4.3.2|4.4.2|minor
+idna|3.20|3.21|minor
+narwhals|2.30.0|2.31.0|minor
+async-lru|2.4.0|2.5.0|minor
+terminado|0.18.1|0.19.0|minor
+nbconvert-core|7.17.2|7.18.0|minor
+nbconvert-pandoc|7.17.2|7.18.0|minor
+nbconvert|7.17.2|7.18.0|minor
+jupyterlab_server|2.28.1|2.29.0|minor
+opentelemetry-api|1.45.2|1.46.1|minor
+opentelemetry-sdk|1.45.2|1.46.1|minor
+opentelemetry-proto|1.45.3|1.46.1|minor
+regex|2026.11.30|2026.12.8|minor
+cyclopts|5.6.0|5.7.3|minor
+databricks-sdk|0.171.0|0.174.0|minor
+ml_dtypes|0.6.0|0.7.0|minor
+snowballstemmer|3.1.1|3.2.1|minor
+sagemaker-core|2.31.0|2.32.0|minor
+sqlglot|30.36.0|30.40.0|minor
+slack-sdk|3.48.0|3.50.0|minor
+slack-bolt|1.30.0|1.31.1|minor
+liblzma|5.8.3|5.8.5|patch
+hf-xet|1.8.0|1.8.2|patch
+platformdirs|4.14.9|4.14.10|patch
+tornado|6.6.1|6.6.2|patch
+jupyter_server|2.21.1|2.21.2|patch
+parso|0.8.7|0.8.8|patch
+jedi|0.20.1|0.20.2|patch
+wcwidth|0.9.5|0.9.6|patch
+tomlkit|0.15.2|0.15.3|patch
+authlib|1.9.10|1.9.11|patch
+libdrm|2.4.129|2.4.134|patch
+google-auth|2.63.1|2.63.4|patch
+smart_open|10.0.1|10.0.3|patch
+distlib|0.4.4|0.4.5|patch
+python-discovery|1.9.9|1.9.11|patch
+python-slugify|9.2.0|9.2.1|patch
+fastcore|2.3.13|2.3.19|patch
+python-fasthtml|0.15.1|0.15.2|patch
+fastdownload|0.0.8|0.0.9|patch
+preshed|3.0.13|3.0.16|patch
+smart-open|10.0.1|10.0.3|patch
+cachebox|6.2.11|6.2.12|patch
+pydantic-settings|2.16.3|2.16.4|patch
+uncalled-for|0.6.3|0.6.4|patch
+google-crc32c|1.9.0|1.9.1|patch
+langsmith|0.16.6|0.16.10|patch
+mmh3|5.3.1|5.3.2|patch
+opentelemetry-semantic-conventions|0.66b2|0.67b1|
+opentelemetry-exporter-prometheus|0.66b3|0.67b1|
+opentelemetry-instrumentation|0.66b2|0.67b1|
+opentelemetry-instrumentation-threading|0.66b2|0.67b1|
+
+### New
+
+Package | Version
+---|---
+turbohtml|1.16.5
+
+### Removed
+
+Package | Last Version
+---|---
+webencodings|0.6.1
+bleach|6.4.0
+tinycss2|1.4.0
+bleach-with-css|6.4.0
