@@ -178,14 +178,24 @@ else
     echo "Domain has a domain execution role"
     # Setting this to +x to not log credentials from the response of fetching credentials.
     set +x
-    # Note: The $? check immediately follows the sagemaker-studio command to ensure we're checking its exit status.
-    # Adding commands between these lines could lead to incorrect error handling.
-    response=$(timeout 30 sagemaker-studio credentials get-domain-execution-role-credential-in-space --domain-id "$dataZoneDomainId" --profile default)
-    responseStatus=$?
+    # The credential endpoint can fail right after a cold start, so retry for up to 60 seconds before reporting an error.
+    attempt=0
+    retryStart=$SECONDS
+    while true; do
+        attempt=$((attempt + 1))
+        # Note: The $? check immediately follows the sagemaker-studio command to ensure we're checking its exit status.
+        # Adding commands between these lines could lead to incorrect error handling.
+        response=$(timeout 30 sagemaker-studio credentials get-domain-execution-role-credential-in-space --domain-id "$dataZoneDomainId" --profile default)
+        responseStatus=$?
+        [ "$responseStatus" -eq 0 ] && break
+        echo "Attempt $attempt to fetch domain execution role credentials failed with exit code $responseStatus"
+        [ "$((SECONDS - retryStart))" -ge 60 ] && break
+        sleep 5
+    done
 
     set -x
 
-    if [ $responseStatus -ne 0 ]; then
+    if [ "$responseStatus" -ne 0 ]; then
         echo "Failed to fetch domain execution role credentials. Will skip adding new credentials profile: DomainExecutionRoleCreds."
         write_status_to_file "error" "$(failure_message)"
     else
