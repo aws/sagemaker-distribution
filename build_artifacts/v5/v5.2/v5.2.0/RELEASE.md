@@ -25,7 +25,7 @@ matplotlib-base|3.11.2|3.11.2
 ray-default|2.55.1|2.55.1
 pip|26.3.1|26.3.1
 torchvision|0.27.1|0.27.1
-uvicorn|0.56.0|0.56.0
+uvicorn|0.57.0|0.57.0
 xgboost|3.3.1|3.3.1
 autogluon|1.6.2|1.6.2
 ipywidgets|8.1.9|8.1.9
@@ -33,10 +33,10 @@ notebook|7.5.8|7.5.8
 aws-glue-sessions|1.0.9|1.0.9
 aws-s3-access-grants-boto3-plugin|1.3.0|1.3.0
 aws-smus-cicd-cli|1.0.9|1.0.9
-conda|26.10.0|26.10.0
+conda|26.11.0|26.11.0
 docker-cli|29.9.0|29.9.0
 extension-ray-jupyterlab-sagemaker-ai|0.1.1|0.1.1
-fastapi|0.166.0|0.166.0
+fastapi|0.168.0|0.168.0
 mcp|1.30.0|1.30.0
 git-remote-codecommit|1.16|1.16
 jupyter-activity-monitor-extension|0.3.3|0.3.3
@@ -46,9 +46,9 @@ jupyter-dash|0.4.2|0.4.2
 jupyter-server-proxy|4.6.1|4.6.1
 jupyterlab-git|0.55.0|0.55.0
 keras|3.15.1|3.15.1
-langchain|1.5.3|1.5.3
+langchain|1.7.0|1.7.0
 langchain-aws|1.10.2|1.10.2
-langchain-openai|1.8.8|1.8.8
+langchain-openai|1.8.10|1.8.10
 pyhive|0.7.0|0.7.0
 python-gssapi|1.12.0|1.12.0
 python-lsp-server|1.15.0|1.15.0
