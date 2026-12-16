@@ -38,10 +38,10 @@ Package | Previous Version | Current Version | Change Type
 ---|---|---|---
 filelock|3.32.6|4.6.0|major
 caio|0.12.10|1.0.0|major
-smart_open|9.0.2|10.0.4|major
+smart_open|9.0.2|10.0.5|major
 python-xxhash|3.7.0|4.1.0|major
 thinc|8.3.13|10.0.0|major
-smart-open|9.0.2|10.0.4|major
+smart-open|9.0.2|10.0.5|major
 conda-pypi|0.13.0|26.12.0|major
 sse-starlette|3.6.0|4.0.1|major
 python-flatbuffers|25.12.19|26.12.11|major
@@ -77,6 +77,7 @@ sqlparse|0.5.0|0.6.1|minor
 expat|2.9.0|2.11.0|minor
 fonttools|4.68.0|4.69.1|minor
 google-auth|2.62.1|2.63.7|minor
+google-api-core|2.33.0|2.29.0|minor
 opentelemetry-api|1.45.1|1.46.1|minor
 opentelemetry-sdk|1.45.1|1.46.1|minor
 opentelemetry-proto|1.45.1|1.46.1|minor
@@ -90,7 +91,7 @@ uvloop|0.22.1|0.24.0|minor
 uvicorn-standard|0.54.0|0.58.0|minor
 python-fasthtml|0.14.18|0.15.5|minor
 ujson|6.0.0|6.1.0|minor
-typer|0.27.3|0.29.3|minor
+typer|0.27.3|0.29.4|minor
 weasel|1.0.1|1.1.0|minor
 optuna|5.0.0|5.1.0|minor
 bcrypt|5.0.0|5.1.0|minor
@@ -108,6 +109,7 @@ fastapi-core|0.162.0|0.168.1|minor
 opentelemetry-exporter-otlp-proto-common|1.45.1|1.46.1|minor
 opentelemetry-exporter-otlp-proto-http|1.45.1|1.46.1|minor
 uncalled-for|0.4.0|0.7.0|minor
+google-cloud-bigquery-core|3.18.0|3.47.2|minor
 jiter|0.18.0|0.19.0|minor
 jsonpatch|1.33|1.49|minor
 ml_dtypes|0.6.0|0.7.0|minor
@@ -128,6 +130,7 @@ sagemaker-core|2.28.0|2.32.0|minor
 sagemaker-train|1.26.0|1.32.0|minor
 sagemaker-serve|1.26.0|1.32.0|minor
 sagemaker-mlops|1.26.0|1.29.0|minor
+sqlalchemy-bigquery|1.16.0|1.19.0|minor
 sqlglot|30.29.0|30.40.0|minor
 trino-python-client|0.340.0|0.341.0|minor
 slack-sdk|3.46.0|3.52.0|minor
@@ -211,6 +214,7 @@ Package | Version
 ---|---
 turbohtml|1.17.3
 meteorjson|3.13.0
+google-api-core-grpc|2.29.0
 
 ### Removed
 
