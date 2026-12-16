@@ -15,7 +15,7 @@ jupyterlab|4.5.11|4.5.11
 boto3|1.43.117|1.43.117
 sagemaker-jupyterlab-extension-common|0.5.3|0.5.3
 amazon-sagemaker-jupyter-scheduler|3.2.2|3.2.2
-amazon-sagemaker-sql-magic|0.2.0|0.2.0
+amazon-sagemaker-sql-magic|0.2.1|0.2.1
 jupyterlab-lsp|5.0.3|5.0.3
 amazon_sagemaker_sql_editor|1.0.1|1.0.1
 amzn-sagemaker-aiops-jupyterlab-extension|2.0.0|2.0.0
@@ -36,7 +36,7 @@ aws-smus-cicd-cli|1.0.9|1.0.9
 conda|26.11.0|26.11.0
 docker-cli|29.9.0|29.9.0
 extension-ray-jupyterlab-sagemaker-ai|0.1.1|0.1.1
-fastapi|0.168.0|0.168.0
+fastapi|0.168.1|0.168.1
 mcp|1.30.0|1.30.0
 git-remote-codecommit|1.16|1.16
 jupyter-activity-monitor-extension|0.3.3|0.3.3

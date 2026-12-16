@@ -16,12 +16,13 @@ altair|6.3.0|6.4.0|minor
 pip|26.2.2|26.3.1|minor
 uvicorn|0.54.0|0.57.0|minor
 conda|26.10.0|26.11.0|minor
-fastapi|0.165.0|0.168.0|minor
+fastapi|0.165.0|0.168.1|minor
 langchain|1.5.2|1.7.0|minor
 langchain-aws|1.9.3|1.10.2|minor
 sagemaker-mlflow|0.5.0|0.7.0|minor
 strands-agents-mcp-server|0.1.2|0.4.0|minor
 strands-agents-tools|0.1.9|0.9.0|minor
+amazon-sagemaker-sql-magic|0.2.0|0.2.1|patch
 amazon_sagemaker_sql_editor|1.0.0|1.0.1|patch
 langchain-openai|1.8.5|1.8.10|patch
 sagemaker-code-editor|1.10.5|1.10.8|patch
@@ -55,11 +56,12 @@ certifi|2026.10.23|2026.11.20|minor
 httpx|0.28.1|0.29.0|minor
 packaging|26.3|26.4|minor
 mkl|2026.1.0|2026.2.1|minor
+multidict|7.2.1|7.3.0|minor
 aiofile|3.12.3|3.14.0|minor
 narwhals|2.29.0|2.31.0|minor
 async-lru|2.4.0|2.5.0|minor
 argon2-cffi-bindings|26.1.0|26.2.0|minor
-platformdirs|4.14.8|4.15.0|minor
+platformdirs|4.14.8|4.15.1|minor
 terminado|0.18.1|0.19.0|minor
 nbconvert-core|7.17.2|7.18.0|minor
 nbconvert-pandoc|7.17.2|7.18.0|minor
@@ -68,6 +70,7 @@ babel|2.18.0|2.19.0|minor
 jupyterlab_server|2.28.1|2.29.0|minor
 lxml|6.1.3|6.2.1|minor
 pyopenssl|26.4.0|26.5.1|minor
+sqlparse|0.5.0|0.6.1|minor
 fonttools|4.68.0|4.69.1|minor
 libfreetype6|2.14.3|2.15.0|minor
 libfreetype|2.14.3|2.15.0|minor
@@ -82,7 +85,9 @@ virtualenv|21.15.9|21.17.5|minor
 regex|2026.11.19|2026.12.10|minor
 tifffile|2026.11.16|2026.12.12|minor
 fastcore|2.2.45|2.3.22|minor
-python-fasthtml|0.14.26|0.15.3|minor
+uvloop|0.22.1|0.24.0|minor
+uvicorn-standard|0.54.0|0.57.0|minor
+python-fasthtml|0.14.26|0.15.4|minor
 weasel|1.0.1|1.1.0|minor
 bcrypt|5.0.0|5.1.0|minor
 mypy_extensions|1.1.0|1.2.0|minor
@@ -93,9 +98,7 @@ coverage|7.17.4|7.18.0|minor
 cyclopts|5.5.2|5.7.6|minor
 databricks-sdk|0.169.0|0.176.0|minor
 deepdiff|9.2.1|9.3.0|minor
-uvloop|0.22.1|0.24.0|minor
-uvicorn-standard|0.54.0|0.57.0|minor
-fastapi-core|0.165.0|0.168.0|minor
+fastapi-core|0.165.0|0.168.1|minor
 opentelemetry-exporter-otlp-proto-common|1.45.1|1.46.1|minor
 opentelemetry-exporter-otlp-proto-http|1.45.1|1.46.1|minor
 uncalled-for|0.4.0|0.7.0|minor
@@ -199,7 +202,7 @@ opentelemetry-instrumentation-threading|0.66b2|0.67b1|
 
 Package | Version
 ---|---
-turbohtml|1.17.2
+turbohtml|1.17.3
 zlib-ng|2.3.3
 gtk2|2.24.33
 libstdcxx-ng|16.2.0
