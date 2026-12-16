@@ -201,3 +201,27 @@ jobs:
           image-override: "aws/codebuild/standard:7.0"
           image-pull-credentials-type-override: "CODEBUILD"
           source-version-override: "pr/${{ needs.open-pr.outputs.pr_id }}"
+  call-cve-analysis-codebuild-project:
+    # CVE analysis report for the new CPU image: which CRITICAL/HIGH CVEs are left and why they
+    # cannot be patched (a patch release is compared with its previous patch instead). The report
+    # goes to S3, a CloudWatch dashboard and email; it does not gate the release.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    needs: [call-codebuild-project, open-pr]
+    continue-on-error: true
+    permissions:
+      id-token: write
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.START_CODEBUILD_ROLE }}
+          aws-region: us-east-1
+          role-duration-seconds: 10800
+          audience: https://sts.us-east-1.amazonaws.com
+      - name: Run CodeBuild
+        uses: aws-actions/aws-codebuild-run-build@v1
+        with:
+          project-name: SMDCVEAnalysisReport
+          # The job reads the version from the release branch name, which holds the new env.out
+          source-version-override: "release-${{ needs.open-pr.outputs.target_version }}"
