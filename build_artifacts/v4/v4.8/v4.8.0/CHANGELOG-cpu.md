@@ -77,7 +77,6 @@ sqlparse|0.5.0|0.6.1|minor
 expat|2.9.0|2.11.0|minor
 fonttools|4.68.0|4.69.1|minor
 google-auth|2.62.1|2.63.7|minor
-google-api-core|2.33.0|2.29.0|minor
 opentelemetry-api|1.45.1|1.46.1|minor
 opentelemetry-sdk|1.45.1|1.46.1|minor
 opentelemetry-proto|1.45.1|1.46.1|minor
@@ -109,7 +108,6 @@ fastapi-core|0.162.0|0.168.1|minor
 opentelemetry-exporter-otlp-proto-common|1.45.1|1.46.1|minor
 opentelemetry-exporter-otlp-proto-http|1.45.1|1.46.1|minor
 uncalled-for|0.4.0|0.7.0|minor
-google-cloud-bigquery-core|3.18.0|3.47.2|minor
 jiter|0.18.0|0.19.0|minor
 jsonpatch|1.33|1.49|minor
 ml_dtypes|0.6.0|0.7.0|minor
@@ -130,7 +128,6 @@ sagemaker-core|2.28.0|2.32.0|minor
 sagemaker-train|1.26.0|1.32.0|minor
 sagemaker-serve|1.26.0|1.32.0|minor
 sagemaker-mlops|1.26.0|1.29.0|minor
-sqlalchemy-bigquery|1.16.0|1.19.0|minor
 sqlglot|30.29.0|30.40.0|minor
 trino-python-client|0.340.0|0.341.0|minor
 slack-sdk|3.46.0|3.52.0|minor
@@ -214,7 +211,6 @@ Package | Version
 ---|---
 turbohtml|1.17.3
 meteorjson|3.13.0
-google-api-core-grpc|2.29.0
 
 ### Removed
 
