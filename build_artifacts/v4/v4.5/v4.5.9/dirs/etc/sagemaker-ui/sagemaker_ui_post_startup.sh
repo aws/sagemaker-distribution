@@ -1,6 +1,19 @@
 #!/bin/bash
 set -eux
 
+# Name of the step currently running. Reported to the user if the script fails.
+CURRENT_STEP="initialization"
+set_step() {
+    CURRENT_STEP="$1"
+}
+
+# Builds the user-facing failure message from the current step.
+failure_message() {
+    # The caller (JupyterLab server extension / Code Editor server) redirects this script's output to this log.
+    # shortcut: keep the whole message <= 140 chars, the JupyterLab toast truncates beyond that.
+    echo "Post-startup step '$CURRENT_STEP' failed. See /var/log/apps/post_startup_default.log for details."
+}
+
 # Writes script status to file. This file is read by an IDE extension responsible for dispatching UI post-startup-status to the user.
 write_status_to_file() {
     local status="$1"
@@ -43,6 +56,10 @@ write_status_to_file_on_script_complete() {
 
 write_status_to_file "in-progress" "IDE configuration in progress."
 
+# Report the failing step if the script exits with an error that was not already reported.
+trap '[ $? -ne 0 ] && jq -e ".status == \"in-progress\"" /tmp/.post-startup-status.json > /dev/null 2>&1 && write_status_to_file "error" "$(failure_message)"' EXIT
+
+set_step "reading resource metadata"
 sourceMetaData=/opt/ml/metadata/resource-metadata.json
 
 # Extract the required fields from meta data stored in opt/ml/metadata.
@@ -54,11 +71,13 @@ dataZoneProjectId=$(jq -r '.AdditionalMetadata.DataZoneProjectId' < $sourceMetaD
 dataZoneDomainRegion=$(jq -r '.AdditionalMetadata.DataZoneDomainRegion' < $sourceMetaData)
 
 # Fetch feature flags from domain landing page
+set_step "fetching feature flags"
 echo "Fetching feature flags from domain..."
 python3 /etc/sagemaker-ui/fetch_feature_flags.py || echo "Warning: Failed to fetch feature flags, continuing..."
 
 set +e
 
+set_step "configuring AWS CLI"
 # Remove the ~/.aws/config file to start clean when space restart
 rm -f /home/sagemaker-user/.aws/config
 echo "Successfully removed the ~/.aws/config file"
@@ -70,6 +89,7 @@ echo "Successfully configured default profile"
 aws configure set region "${REGION_NAME}"
 echo "Successfully configured region to ${REGION_NAME}"
 
+set_step "configuring IPython"
 # add SparkMonitor and Connection Magic entrypoint
 NB_USER=sagemaker-user
 
@@ -91,6 +111,7 @@ c.Application.logging_config = {
 EOT
 fi
 
+set_step "detecting domain mode"
 # Check if domain is in express mode by looking for a default IAM connection
 if [ ! -z "$dataZoneEndPoint" ]; then
     iam_connections=$(aws datazone list-connections --endpoint-url "$dataZoneEndPoint" --domain-identifier "$dataZoneDomainId" --project-identifier "$dataZoneProjectId" --type IAM --name "default.iam" --region "$dataZoneDomainRegion" --query "items" --output json 2>&1)
@@ -123,6 +144,7 @@ else
     fi
 fi
 
+set_step "fetching domain execution role credentials"
 # DER is optional for newer domains: use DER creds when the domain has one, otherwise the project role.
 if [ ! -z "$dataZoneEndPoint" ]; then
     domainExecutionRole=$(aws datazone get-domain --endpoint-url "$dataZoneEndPoint" --identifier "$dataZoneDomainId" --region "$dataZoneDomainRegion" --query "domainExecutionRole" --output text)
@@ -156,16 +178,26 @@ else
     echo "Domain has a domain execution role"
     # Setting this to +x to not log credentials from the response of fetching credentials.
     set +x
-    # Note: The $? check immediately follows the sagemaker-studio command to ensure we're checking its exit status.
-    # Adding commands between these lines could lead to incorrect error handling.
-    response=$(timeout 30 sagemaker-studio credentials get-domain-execution-role-credential-in-space --domain-id "$dataZoneDomainId" --profile default)
-    responseStatus=$?
+    # The credential endpoint can fail right after a cold start, so retry for up to 60 seconds before reporting an error.
+    attempt=0
+    retryStart=$SECONDS
+    while true; do
+        attempt=$((attempt + 1))
+        # Note: The $? check immediately follows the sagemaker-studio command to ensure we're checking its exit status.
+        # Adding commands between these lines could lead to incorrect error handling.
+        response=$(timeout 30 sagemaker-studio credentials get-domain-execution-role-credential-in-space --domain-id "$dataZoneDomainId" --profile default)
+        responseStatus=$?
+        [ "$responseStatus" -eq 0 ] && break
+        echo "Attempt $attempt to fetch domain execution role credentials failed with exit code $responseStatus"
+        [ "$((SECONDS - retryStart))" -ge 60 ] && break
+        sleep 5
+    done
 
     set -x
 
-    if [ $responseStatus -ne 0 ]; then
+    if [ "$responseStatus" -ne 0 ]; then
         echo "Failed to fetch domain execution role credentials. Will skip adding new credentials profile: DomainExecutionRoleCreds."
-        write_status_to_file "error" "Network issue detected. Your domain may be using a public subnet, which affects IDE functionality. Please contact your admin."
+        write_status_to_file "error" "$(failure_message)"
     else
         aws configure set credential_process "sagemaker-studio credentials get-domain-execution-role-credential-in-space --domain-id $dataZoneDomainId --profile default" --profile DomainExecutionRoleCreds
         echo "Successfully configured DomainExecutionRoleCreds profile"
@@ -173,6 +205,7 @@ else
 fi
 
 
+set_step "fetching user profile"
 # Run AWS CLI command to get the username from DataZone User Profile.
 if [ ! -z "$dataZoneEndPoint" ]; then
     response=$( aws datazone get-user-profile --endpoint-url "$dataZoneEndPoint" --domain-identifier "$dataZoneDomainId" --user-identifier "$dataZoneUserId" --region "$dataZoneDomainRegion" )
@@ -229,6 +262,7 @@ is_s3_storage() {
   fi
 }
 
+set_step "checking project storage type"
 echo "Checking Project Storage Type"
 
 # Execute once to store the result
@@ -262,6 +296,7 @@ jq -n \
     isGitProject: ($isGitProject == "true")
   }' > "$HOME/.config/smus-storage-metadata.json"
 
+set_step "setting up project storage and git"
 if [ $is_s3_storage_flag -ne 0 ]; then
   # Creating a directory where the repository will be cloned
   mkdir -p "$HOME/src"
@@ -289,6 +324,7 @@ else
   bash /etc/sagemaker-ui/project-storage/create-storage-readme.sh
 fi
 
+set_step "configuring environment variables"
 # MLFlow tracking server uses the LOGNAME environment variable to track identity. Set the LOGNAME to the username of the user associated with the space
 export LOGNAME=$username
 if grep -q "^LOGNAME=" ~/.bashrc; then
@@ -340,6 +376,7 @@ else
 fi
 
 # Setup SageMaker MCP configuration
+set_step "configuring MCP"
 echo "Setting up SageMaker MCP configuration..."
 source_file="/etc/sagemaker-ui/sagemaker-mcp/mcp.json"
 
@@ -488,6 +525,7 @@ else
     echo "Warning: Source configuration file not found at $agents_source_file"
 fi
 
+set_step "running JupyterLab setup"
 # Generate sagemaker pysdk intelligent default config
 nohup python /etc/sagemaker/sm_pysdk_default_config.py &
 # Only run the following commands if SAGEMAKER_APP_TYPE_LOWERCASE is jupyterlab and domain is not in express mode
@@ -502,8 +540,9 @@ if [ "${SAGEMAKER_APP_TYPE_LOWERCASE}" = "jupyterlab" ] && [ "$is_express_mode" 
     set -eE
 
     # write unexpected error to file if any of the remaining scripts fail.
-    trap 'write_status_to_file "error" "An unexpected error occurred. Please stop and restart your space to retry."' ERR
+    trap 'write_status_to_file "error" "$(failure_message)"' ERR
 
+    set_step "installing libraries"
     # Install conda and pip dependencies if lib mgmt config existing
     bash /etc/sagemaker-ui/libmgmt/install-lib.sh
 
@@ -511,6 +550,7 @@ if [ "${SAGEMAKER_APP_TYPE_LOWERCASE}" = "jupyterlab" ] && [ "$is_express_mode" 
     bash /etc/sagemaker-ui/workflows/sm-spark-cli-install.sh || echo "Warning: sm-spark-cli installation failed, continuing..."
 fi
 
+set_step "validating network"
 # Execute network validation script, to check if any required AWS Services are unreachable
 echo "Starting network validation script..."
 
