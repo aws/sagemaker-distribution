@@ -47,6 +47,7 @@ sse-starlette|3.6.0|4.0.1|major
 python-flatbuffers|25.12.19|26.12.11|major
 libexpat|2.9.0|2.11.0|minor
 ca-certificates|2026.10.23|2026.11.20|minor
+openssl|3.6.5|3.5.10|minor
 certifi|2026.10.23|2026.11.20|minor
 idna|3.20|3.22|minor
 accelerate|1.15.0|1.16.0|minor
