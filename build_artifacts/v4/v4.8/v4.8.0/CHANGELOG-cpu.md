@@ -40,6 +40,7 @@ filelock|3.32.6|4.6.0|major
 caio|0.12.10|1.0.0|major
 smart_open|9.0.2|10.0.5|major
 python-xxhash|3.7.0|4.1.0|major
+gdown|6.5.1|7.0.0|major
 thinc|8.3.13|10.0.0|major
 smart-open|9.0.2|10.0.5|major
 conda-pypi|0.13.0|26.12.0|major
@@ -67,7 +68,7 @@ soupsieve|4.0|4.1.5|minor
 nbconvert-core|7.17.2|7.18.0|minor
 prometheus_client|0.26.0|0.27.0|minor
 send2trash|2.1.0|2.2.0|minor
-pandoc|3.13|3.14|minor
+pandoc|3.13|3.15|minor
 nbconvert-pandoc|7.17.2|7.18.0|minor
 nbconvert|7.17.2|7.18.0|minor
 httpx|0.28.1|0.29.0|minor
@@ -86,7 +87,7 @@ python-slugify|9.1.3|9.2.1|minor
 markdown-it-py|4.2.0|4.3.0|minor
 regex|2026.9.29|2026.12.10|minor
 nspr|4.40|4.41|minor
-fastcore|2.2.37|2.3.23|minor
+fastcore|2.2.37|2.3.24|minor
 uvloop|0.22.1|0.24.0|minor
 uvicorn-standard|0.54.0|0.58.0|minor
 python-fasthtml|0.14.18|0.15.5|minor
@@ -101,7 +102,7 @@ cachetools|7.2.8|7.3.0|minor
 conda-rattler-solver|26.10.2|26.11.0|minor
 coverage|7.17.0|7.18.0|minor
 cyclopts|5.3.3|5.7.6|minor
-databricks-sdk|0.161.0|0.177.0|minor
+databricks-sdk|0.161.0|0.178.0|minor
 deepdiff|9.1.0|9.3.0|minor
 email-validator|2.3.0|2.4.0|minor
 email_validator|2.3.0|2.4.0|minor
@@ -109,7 +110,7 @@ fastapi-core|0.162.0|0.168.1|minor
 opentelemetry-exporter-otlp-proto-common|1.45.1|1.46.1|minor
 opentelemetry-exporter-otlp-proto-http|1.45.1|1.46.1|minor
 uncalled-for|0.4.0|0.7.0|minor
-jiter|0.18.0|0.19.0|minor
+jiter|0.18.0|0.20.1|minor
 jsonpatch|1.33|1.49|minor
 ml_dtypes|0.6.0|0.7.0|minor
 langsmith|0.14.17|0.17.0|minor
@@ -158,7 +159,7 @@ snowflake-connector-python|4.8.0|4.8.1|patch
 diskcache|5.6.3|5.6.4|patch
 annotated-doc|0.0.5|0.0.7|patch
 archspec|0.2.6|0.2.9|patch
-authlib|1.9.3|1.9.11|patch
+authlib|1.9.3|1.9.12|patch
 cloudpickle|3.1.2|3.1.3|patch
 pyparsing|3.3.3|3.3.4|patch
 libglvnd|1.7.0|1.7.1|patch
@@ -170,7 +171,6 @@ libdrm|2.4.129|2.4.134|patch
 py-spy|0.4.3|0.4.4|patch
 distlib|0.4.4|0.4.5|patch
 python-discovery|1.9.4|1.9.14|patch
-gdown|6.5.1|6.5.2|patch
 markdown|3.11.2|3.11.4|patch
 pdf2image|1.17.0|1.17.1|patch
 imageio|2.38.1|2.38.2|patch
@@ -178,7 +178,7 @@ libaec|1.1.7|1.1.8|patch
 libglx-devel|1.7.0|1.7.1|patch
 libgl-devel|1.7.0|1.7.1|patch
 libegl-devel|1.7.0|1.7.1|patch
-python-multipart|0.0.33|0.0.34|patch
+python-multipart|0.0.33|0.0.35|patch
 fastdownload|0.0.8|0.0.9|patch
 cymem|2.0.13|2.0.16|patch
 preshed|3.0.13|3.0.16|patch
