@@ -35,9 +35,19 @@ jobs:
         id: validate_pr
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ inputs.pr-number }}
+          IMAGE_VERSION: ${{ inputs.image-version }}
         run: |
-          PR_NUMBER=${{ inputs.pr-number }}
-          PR_INFO=$(gh pr view $PR_NUMBER --json number,title,isCrossRepository)
+          # Fail fast on anything other than a PR number and an x.y.z version.
+          if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "❌ Invalid PR number: '$PR_NUMBER'"
+            exit 1
+          fi
+          if [[ ! "$IMAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "❌ Invalid image version: '$IMAGE_VERSION' (expected x.y.z)"
+            exit 1
+          fi
+          PR_INFO=$(gh pr view "$PR_NUMBER" --json number,title,isCrossRepository)
 
           # Check if PR exists
           if [ -z "$PR_INFO" ]; then
@@ -47,7 +57,7 @@ jobs:
 
           # Check PR title
           PR_TITLE=$(echo $PR_INFO | jq -r '.title')
-          EXPECTED_TITLE_PREFIX="release: v${{ inputs.image-version }}"
+          EXPECTED_TITLE_PREFIX="release: v${IMAGE_VERSION}"
           if [[ "$PR_TITLE" != "$EXPECTED_TITLE_PREFIX"* ]]; then
             echo "Error: PR title does not start with the expected prefix"
             echo "Expected prefix: $EXPECTED_TITLE_PREFIX"
@@ -63,7 +73,7 @@ jobs:
           fi
 
           echo "PR validation successful"
-          echo "pr_id=$PR_NUMBER" >> $GITHUB_OUTPUT
+          echo "pr_id=$PR_NUMBER" >> "$GITHUB_OUTPUT"
 
   call-codebuild-project:
     runs-on: ubuntu-latest
