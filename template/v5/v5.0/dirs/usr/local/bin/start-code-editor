@@ -56,6 +56,37 @@ install_prepackaged_extensions() {
         ln -s "$dir" "${persistent_extensions_dir}/${dir_name}"
         echo "Added extension: $dir"
     done
+  else
+    # The extensions directory lives on the persistent volume and can hold symlinks
+    # to extension folders of a previous image version. Remove the ones that no
+    # longer resolve, otherwise Code Editor reports "Invalid extensions detected".
+    local removed_stale_links=false
+    while read -r link; do
+      if [ ! -e "$link" ]; then
+        echo "Removing stale extension symlink: $link"
+        rm -f "$link"
+        removed_stale_links=true
+      fi
+    done < <(find "$persistent_extensions_dir" -mindepth 1 -maxdepth 1 -type l)
+
+    # extensions.json still lists the removed extension versions, and Code Editor keeps
+    # using those entries instead of the new links. Move it aside so Code Editor
+    # rebuilds it from the extensions directory on start.
+    local extensions_manifest="${persistent_extensions_dir}/extensions.json"
+    if [ "$removed_stale_links" = true ] && [ -f "$extensions_manifest" ]; then
+      mv "$extensions_manifest" "$(dirname "$persistent_extensions_dir")/extensions.json.bak"
+      echo "Moved stale extensions manifest: $extensions_manifest"
+    fi
+
+    # Link pre-packaged extensions of the current image that are missing. Existing
+    # entries (including user-installed extensions) are left untouched.
+    find "$prepackaged_extensions_dir" -mindepth 1 -maxdepth 1 -type d | while read -r dir; do
+      dir_name=$(basename "$dir")
+      if [ ! -e "${persistent_extensions_dir}/${dir_name}" ]; then
+        ln -s "$dir" "${persistent_extensions_dir}/${dir_name}"
+        echo "Added extension: $dir"
+      fi
+    done
   fi
 }
 
