@@ -15,7 +15,7 @@ ROOT_DIR = os.path.join(os.path.dirname(__file__), "..")
 # every template that carries the stale-extension repair.
 SCRIPT_PATHS = [
     os.path.join(ROOT_DIR, "template", "v5", minor, "dirs", "usr", "local", "bin", name)
-    for minor in ("v5.1", "v5.2")
+    for minor in ("v5.0", "v5.1", "v5.2")
     for name in ("start-code-editor", "start-sagemaker-ui-code-editor")
 ]
 
