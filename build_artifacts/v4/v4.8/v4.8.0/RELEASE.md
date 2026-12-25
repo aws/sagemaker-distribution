@@ -35,7 +35,7 @@ aws-smus-cicd-cli|1.0.9|1.0.9
 conda|26.7.3|26.7.3
 docker-cli|29.9.0|29.9.0
 extension-ray-jupyterlab-sagemaker-ai|0.1.1|0.1.1
-fastapi|0.168.1|0.168.1
+fastapi|0.168.4|0.168.4
 mcp|1.30.0|1.30.0
 git-remote-codecommit|1.16|1.16
 jupyter-activity-monitor-extension|0.3.3|0.3.3
@@ -48,7 +48,7 @@ keras|3.15.1|3.15.1
 langchain|0.3.27|0.3.27
 langchain-aws|0.2.35|0.2.35
 langchain-openai|0.3.35|0.3.35
-mlflow|3.18.1|3.18.1
+mlflow|3.19.0|3.19.0
 py-xgboost-gpu|2.1.4| 
 pyhive|0.7.0|0.7.0
 python-gssapi|1.11.1|1.11.1
