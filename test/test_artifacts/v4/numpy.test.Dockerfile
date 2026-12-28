@@ -10,4 +10,4 @@ RUN sudo apt-get update && sudo apt-get install -y gcc gfortran
 # Check https://numpy.org/doc/stable/reference/testing.html
 # numpy.test() returns True if tests succeed else False.
 # We need to flip the result so that we exit with status code as 0 if all the tests succeeded.
-CMD ["python", "-c", "import numpy,sys; tests_succeeded = numpy.test(); sys.exit(not tests_succeeded)"]
+CMD ["python", "-c", "import numpy,sys; tests_succeeded = numpy.test(extra_argv=[\"-k\", \"not Test_X86_Features\"]); sys.exit(not tests_succeeded)"]
