@@ -146,8 +146,9 @@ RUN if [[ -z $ARG_BASED_ENV_IN_FILENAME ]] ; \
     (echo "Failed to download JSZip library from both CDN and S3" && exit 1)) && \
     # Fix ownership for JupyterLab access
     sudo chown -R $MAMBA_USER:$MAMBA_USER /etc/web-client/ && \
-    # Update npm version
-    npm i -g npm && \
+    # Pin npm to 11, the major bundled with Node.js 22-26. npm 12 blocks dependency install scripts by default,
+    # which skips the claude-code postinstall and leaves bin/claude.exe as a placeholder.
+    npm i -g npm@11 && \
     # Install agent CLIs and JupyterLab ACP adapters
     npm i -g \
         @anthropic-ai/claude-code@2.1.322 \
