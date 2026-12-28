@@ -10,12 +10,6 @@ RUN sudo ln -s /usr/lib/x86_64-linux-gnu/libcuda.so.1 /usr/lib/x86_64-linux-gnu/
 
 RUN micromamba install --freeze-installed -y conda-forge::uv
 
-# uv ignores the conda "base" environment, so point `uv pip`/`uv run` at the image's python explicitly.
-ENV UV_SYSTEM_PYTHON=1
 WORKDIR "examples"
 
-# The script reads the example list from its first argument (utils.sh), not from an EXAMPLES env var.
-# Same list as run_all() minus mnist_hogwild (pins torchvision==0.20.0), time_sequence_prediction (pins torch<2.6),
-# and gcn/gat (they download the Cora dataset from linqs-data.soe.ucsc.edu, whose TLS certificate fails to verify).
-# Shell form on purpose: the script derives its directory from $0, which breaks when exec form passes an absolute path.
-CMD ./run_python_examples.sh "dcgan,fast_neural_style,imagenet,mnist,mnist_forward_forward,mnist_rnn,regression,reinforcement_learning,siamese_network,vae,word_language_model,fx"
+CMD ./run_python_examples.sh
