@@ -17,7 +17,7 @@ sagemaker-jupyterlab-extension-common|0.5.3|0.5.3
 amazon-sagemaker-jupyter-scheduler|3.2.2|3.2.2
 amazon-sagemaker-sql-magic|0.2.1|0.2.1
 jupyterlab-lsp|5.0.3|5.0.3
-amazon_sagemaker_sql_editor|1.0.1|1.0.1
+amazon_sagemaker_sql_editor|1.0.2|1.0.2
 amzn-sagemaker-aiops-jupyterlab-extension|2.0.0|2.0.0
 scipy|1.18.1|1.18.1
 scikit-learn|1.9.1|1.9.1
@@ -53,7 +53,7 @@ pyhive|0.7.0|0.7.0
 python-gssapi|1.12.0|1.12.0
 python-lsp-server|1.15.0|1.15.0
 s3fs|2026.6.0|2026.6.0
-sagemaker-code-editor|1.10.8|1.10.8
+sagemaker-code-editor|1.10.9|1.10.9
 sagemaker-headless-execution-driver|0.0.13|0.0.13
 sagemaker-jupyterlab-emr-extension|0.5.0|0.5.0
 sagemaker-jupyterlab-extension|0.6.1|0.6.1
