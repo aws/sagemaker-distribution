@@ -11,7 +11,7 @@ RUN sudo apt-get update && sudo apt-get install -y git graphviz && \
 # v5 images ship neither TensorFlow nor JAX; the image sets KERAS_BACKEND=torch, so the guides run on PyTorch.
 RUN micromamba install -y --freeze-installed -c conda-forge pydot
 
-WORKDIR "keras/guides"
+WORKDIR "keras"
 
 COPY --chown=$MAMBA_USER:$MAMBA_USER scripts/run_keras_tests.sh .
 RUN chmod +x run_keras_tests.sh

@@ -34,7 +34,9 @@ tests_succeeded = pandas.test(
         " and not test_df_subplots_patterns_minorticks_1st_ax_hidden and not test_pandas_plots_register"
         " and not test_pie_series_autopct_and_fontsize"
         # data7 builds datetimes with a pytz "CET" tzinfo; with the image's tz database the LMT offset no longer matches.
-        " and not test_array_inference)",
+        " and not test_array_inference"
+        # newer pyarrow raises a different error message for an invalid list slice than this pandas test expects.
+        " and not test_list_getitem_slice_invalid)",
         "-W",
         "ignore::PendingDeprecationWarning",
         # pandas 2.3 plotting still reads Locator.locs, deprecated in matplotlib 3.11; pandas' config turns it into an error.
