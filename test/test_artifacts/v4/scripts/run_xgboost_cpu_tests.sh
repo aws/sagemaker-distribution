@@ -1,6 +1,6 @@
 #!/bin/bash
 
-xgboost_cpu_version=$(micromamba list | grep py-xgboost | tr -s ' ' | cut -d ' ' -f 3)
+xgboost_cpu_version=$(micromamba list | awk '$1=="py-xgboost-cpu" {print $2}')
 
 git checkout tags/v$xgboost_cpu_version
 

@@ -24,7 +24,11 @@ tests_succeeded = pandas.test(
         "-m",
         "(not slow and not network and not db and not clipboard)",
         "-k",
-        "(not test_network and not s3 and not test_plain_axes and not test_xsqlite_execute_closed_connection and not test_sql)",
+        "(not test_network and not s3 and not test_plain_axes and not test_xsqlite_execute_closed_connection and not test_sql"
+        # pyarrow's bundled tz database no longer has legacy aliases like US/Pacific and US/Eastern.
+        " and not test_from_sequence_of_strings_pa_array and not test_dt_tz_localize and not test_parsing_tzlocal_deprecated"
+        # data7 builds datetimes with a pytz "CET" tzinfo; with the image's tz database the LMT offset no longer matches.
+        " and not test_array_inference)",
         "-W",
         "ignore::PendingDeprecationWarning",
         "--no-strict-data-files",

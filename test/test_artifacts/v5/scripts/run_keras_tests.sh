@@ -1,5 +1,5 @@
 #!/bin/bash
-# v5 images have no TensorFlow or JAX; the Dockerfile sets KERAS_BACKEND=torch.
+# v5 images ship TensorFlow but not JAX; the image sets KERAS_BACKEND=torch, and the *_tensorflow guides set their own backend.
 keras_version=$(micromamba list | awk '$1=="keras" {print $2}')
 
 git checkout tags/v$keras_version || exit $?
@@ -8,8 +8,8 @@ cd guides || exit $?
 # Ref: https://keras.io/guides/, https://github.com/keras-team/keras-io/tree/master
 for file in *.py; do
     case "$file" in
-        *_in_tensorflow.py | *_with_tensorflow.py | *_in_jax.py | *_with_jax.py)
-            # Backend-specific guides for backends that are not installed.
+        *_in_jax.py | *_with_jax.py)
+            # JAX is not installed in v5 images.
             continue ;;
         transfer_learning.py)
             # 20 epochs, takes a very long time to execute

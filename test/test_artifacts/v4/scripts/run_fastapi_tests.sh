@@ -1,9 +1,12 @@
 #!/bin/bash
+set -e
 
-fastapi_version=$(micromamba list | grep fastapi | tr -s ' ' | cut -d ' ' -f 3)
+fastapi_version=$(micromamba list | awk '$1=="fastapi" {print $2}')
 
-git checkout tags/v$fastapi_version
+# FastAPI release tags have no "v" prefix.
+git checkout tags/$fastapi_version
 
-pip install -r requirements-tests.txt
+# Test dependencies live in the "tests" dependency group of pyproject.toml.
+pip install --group tests
 
 pytest tests/ -v -k "not test_tutorial"

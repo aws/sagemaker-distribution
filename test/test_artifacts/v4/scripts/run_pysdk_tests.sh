@@ -1,54 +1,30 @@
 #!/bin/bash
 
-# Sagemaker Python SDK's unit tests requires AWS_DEFAULT_REGION to be set. So, using an arbitrary value of us-east-1
-aws configure set default.region us-east-1
+# The Dockerfile sets AWS_DEFAULT_REGION=us-east-1, which the SDK's unit tests require.
 
 # We need to checkout the version of sagemaker-python-sdk that is installed in the mamba environment.
-pysdk_version=$(micromamba list | grep sagemaker-python-sdk | tr -s ' ' | cut -d ' ' -f 3)
+core_version=$(micromamba list | awk '$1=="sagemaker-core" {print $2}')
 
-# Checkout the corresponding sagemaker-python-sdk version
-git checkout tags/v$pysdk_version
+# sagemaker-core is released on its own version, so find the SDK tag that ships the installed sagemaker-core.
+tag=""
+for t in $(git tag -l 'v3.*' --sort=-v:refname); do
+    if [ "$(git show "$t:sagemaker-core/VERSION" 2>/dev/null)" = "$core_version" ]; then
+        tag=$t
+        break
+    fi
+done
+if [ -z "$tag" ]; then
+    echo "No sagemaker-python-sdk tag ships sagemaker-core $core_version"
+    exit 1
+fi
+echo "Testing sagemaker-core $core_version at $tag"
+git checkout "$tag" || exit $?
 
-# Install test dependencies of sagemaker-python-sdk
-# Using pip as some of the packages are not available on conda-forge
-pip install --use-deprecated=legacy-resolver -r requirements/extras/test_requirements.txt
-
-# Run the unit tests, ignoring tests which require AWS Configuration
-# TODO: Re-evaluate the ignored tests since we are setting the AWS_DEFAULT_REGION as part of the Dockerfile.
-# Test cases are being skipped where S3 Operations are being executed, accessing local container server.
-pytest tests/unit --ignore tests/unit/sagemaker/feature_store/ --ignore tests/unit/sagemaker/jumpstart/ --ignore tests/unit/sagemaker/workflow/ \
-    --ignore tests/unit/sagemaker/async_inference --ignore tests/unit/test_model_card.py --ignore tests/unit/test_model_card.py --ignore tests/unit/test_processing.py \
-    --ignore tests/unit/test_tensorboard.py --ignore tests/unit/sagemaker/async_inference --ignore tests/unit/sagemaker/experiments --ignore tests/unit/sagemaker/local \
-    --ignore tests/unit/sagemaker/monitor/test_data_capture_config.py --ignore tests/unit/sagemaker/experiments --ignore tests/unit/sagemaker/remote_function \
-    --ignore tests/unit/sagemaker/model/test_deploy.py --ignore tests/unit/sagemaker/image_uris/jumpstart/test_common.py \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::test_tune_for_djl_local_container_deep_ping_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::test_tune_for_djl_local_container_invoke_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::test_tune_for_djl_local_container_load_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::test_tune_for_djl_local_container_oom_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_build_negative_path_when_schema_builder_not_present \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_build_task_override_with_invalid_task_provided \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_djl_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_tei_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_tensor_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_tgi_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_torchserve_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_transformers_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_model_builder.py::TestModelBuilder::test_model_server_override_triton_with_model \
-    --deselect tests/unit/sagemaker/serve/builder/test_tei_builder.py::TestTEIBuilder::test_build_deploy_for_tei_local_container_and_remote_container \
-    --deselect tests/unit/sagemaker/serve/builder/test_tei_builder.py::TestTEIBuilder::test_image_uri_override \
-    --deselect tests/unit/sagemaker/serve/builder/test_transformers_builder.py::TestTransformersBuilder::test_build_deploy_for_transformers_local_container_and_remote_container \
-    --deselect tests/unit/sagemaker/serve/builder/test_transformers_builder.py::TestTransformersBuilder::test_failure_hf_md \
-    --deselect tests/unit/sagemaker/serve/builder/test_transformers_builder.py::TestTransformersBuilder::test_image_uri_override \
-    --deselect tests/unit/sagemaker/serve/detector/test_image_detector.py::TestImageDetector::test_detect_latest_downcast_xgb \
-    --deselect tests/unit/sagemaker/serve/model_server/tei/test_server.py::TeiServerTests::test_start_invoke_destroy_local_tei_server \
-    --deselect tests/unit/sagemaker/serve/model_server/triton/test_server.py::TritonServerTests::test_start_invoke_destroy_local_triton_server_cpu \
-    --deselect tests/unit/sagemaker/serve/model_server/triton/test_server.py::TritonServerTests::test_start_invoke_destroy_local_triton_server_gpu \
-    --deselect tests/unit/test_estimator.py::test_insert_invalid_source_code_args \
-    --deselect tests/unit/sagemaker/model_uris/jumpstart/test_common.py::test_jumpstart_common_model_uri \
-    --deselect tests/unit/sagemaker/monitor/test_model_monitoring.py::test_model_quality_monitor_update_failure \
-    --deselect tests/unit/sagemaker/script_uris/jumpstart/test_common.py::test_jumpstart_common_script_uri \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::TestDjlBuilder::test_tune_for_djl_local_container_deep_ping_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::TestDjlBuilder::test_tune_for_djl_local_container_invoke_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::TestDjlBuilder::test_tune_for_djl_local_container_load_ex \
-    --deselect tests/unit/sagemaker/serve/builder/test_djl_builder.py::TestDjlBuilder::test_tune_for_djl_local_container_oom_ex \
-    --deselect tests/unit/sagemaker/tensorflow/test_estimator.py::test_insert_invalid_source_code_args || exit $?
+# SDK v3 is a monorepo (sagemaker-core, -train, -serve, -mlops). The installed sub-packages are released on their
+# own versions, so only sagemaker-core's unit tests reliably match the installed code at the v3 tag.
+# tests/unit/local needs a local Docker/SageMaker-local setup; test_version.py reads a VERSION file from the source tree.
+cd sagemaker-core
+pytest tests/unit -n auto -p no:cacheprovider \
+    --ignore tests/unit/local \
+    --ignore tests/unit/modules/local_core \
+    --ignore tests/unit/test_version.py || exit $?
