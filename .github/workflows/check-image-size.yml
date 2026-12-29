@@ -49,4 +49,23 @@ jobs:
       - name: Activate sagemaker-distribution
         run: micromamba activate sagemaker-distribution
       - name: Run size validation
-        run: python ./src/main.py generate-size-report --target-patch-version ${{ inputs.image-version }} --staging-repo-name ${{ inputs.staging-repo-name }} --staging-account ${{ inputs.staging-account }} --validate
+        env:
+          IMAGE_VERSION: ${{ inputs.image-version }}
+          STAGING_REPO_NAME: ${{ inputs.staging-repo-name }}
+          STAGING_ACCOUNT: ${{ inputs.staging-account }}
+        run: |
+          # Fail fast on values that do not look like a version, repository name and account ID.
+          if [[ ! "$IMAGE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "❌ Invalid image version: '$IMAGE_VERSION' (expected x.y.z)"
+            exit 1
+          fi
+          if [[ ! "$STAGING_REPO_NAME" =~ ^[a-z0-9]+([._/-][a-z0-9]+)*$ ]]; then
+            echo "❌ Invalid staging repository name: '$STAGING_REPO_NAME'"
+            exit 1
+          fi
+          if [[ ! "$STAGING_ACCOUNT" =~ ^[0-9]{12}$ ]]; then
+            echo "❌ Invalid staging account: '$STAGING_ACCOUNT' (expected 12 digits)"
+            exit 1
+          fi
+          python ./src/main.py generate-size-report --target-patch-version "$IMAGE_VERSION" --staging-repo-name "$STAGING_REPO_NAME" --staging-account "$STAGING_ACCOUNT" --validate
+
