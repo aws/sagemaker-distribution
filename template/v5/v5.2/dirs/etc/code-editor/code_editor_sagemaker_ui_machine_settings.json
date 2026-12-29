@@ -1,0 +1,8 @@
+{
+    "python.terminal.activateEnvironment": false,
+    "python.defaultInterpreterPath": "/opt/conda/bin/python",
+    "git.autoRepositoryDetection": false,
+    "git.openRepositoryInParentFolders": "never",
+    "git.repositoryScanIgnoredFolders": ["node_modules", "shared"],
+    "git.ignoredRepositories": ["/home/sagemaker-user/shared"]
+}

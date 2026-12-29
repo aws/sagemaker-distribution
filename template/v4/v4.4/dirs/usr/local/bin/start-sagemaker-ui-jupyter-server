@@ -1,6 +1,15 @@
 #!/bin/bash
 set -e
 
+# Default git configuration for shared project storage. GIT_CONFIG_* entries override repo
+# and global config files (git 2.31+). New entries are appended after any already set.
+_git_cfg_n="${GIT_CONFIG_COUNT:-0}"
+[[ "$_git_cfg_n" =~ ^[0-9]+$ ]] || _git_cfg_n=0
+export "GIT_CONFIG_KEY_${_git_cfg_n}=core.fsmonitor" "GIT_CONFIG_VALUE_${_git_cfg_n}=false"
+export "GIT_CONFIG_KEY_$((_git_cfg_n + 1))=core.hooksPath" "GIT_CONFIG_VALUE_$((_git_cfg_n + 1))=/dev/null"
+export GIT_CONFIG_COUNT=$((_git_cfg_n + 2))
+unset _git_cfg_n
+
 eval "$(micromamba shell hook --shell=bash)"
 
 # Activate conda environment depending on if we are in Recovery or Standard mode.
