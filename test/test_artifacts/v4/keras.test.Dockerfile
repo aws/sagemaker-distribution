@@ -11,7 +11,7 @@ RUN sudo apt-get update && sudo apt-get install -y git graphviz && \
 RUN micromamba install -y --freeze-installed conda-forge::jax 
 ENV XLA_FLAGS=--xla_gpu_cuda_data_dir=/opt/conda
 
-WORKDIR "keras/guides"
+WORKDIR "keras"
 
 COPY --chown=$MAMBA_USER:$MAMBA_USER scripts/run_keras_tests.sh .
 RUN chmod +x run_keras_tests.sh
