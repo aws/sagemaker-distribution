@@ -1,8 +1,10 @@
 #!/bin/bash
 export XLA_FLAGS="--xla_gpu_cuda_data_dir=/opt/conda"
-keras_version=$(micromamba list | grep keras | tr -s ' ' | cut -d ' ' -f 3)
+keras_version=$(micromamba list | awk '$1=="keras" {print $2}')
 
-git checkout tags/v$keras_version
+git checkout tags/v$keras_version || exit $?
+# guides/ only exists at release tags, so enter it after the checkout.
+cd guides || exit $?
 # Ref: https://keras.io/guides/, https://github.com/keras-team/keras-io/tree/master
 for file in *.py; do
     if [ "$file" != "transfer_learning.py" ] &&
