@@ -13,8 +13,10 @@ if [[ "$seaborn_version" == "0.13.2" ]]; then
 fi
 
 # Install test dependencies
-# seaborn 0.13.2's test suite applies marks to fixtures, which pytest 9 rejects at collection time.
-micromamba install -y -c conda-forge "pytest<9" pytest-cov pytest-xdist pandas-stubs
+micromamba install --freeze-installed -y -c conda-forge pytest-cov pytest-xdist pandas-stubs || exit $?
+# seaborn 0.13.2's test suite applies marks to fixtures, which pytest 9 rejects at collection time. Downgrade only
+# pytest (--no-deps), so no package shipped in the image changes.
+micromamba install --no-deps -y -c conda-forge "pytest<9" || exit $?
 
 # seaborn 0.13.2's log-scale and theme tests assume pre-3.11 matplotlib behaviour, and test_weights uses an API
 # removed from numpy 2.x; deselect them.
