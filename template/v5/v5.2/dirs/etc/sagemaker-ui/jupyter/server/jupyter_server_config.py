@@ -41,3 +41,7 @@ c.SchedulerApp.job_files_manager_class = SageMakerJobFilesManager
 
 # Set Kiro as the default AI persona
 c.PersonaManager.default_persona_id = "jupyter-ai-personas::jupyter_ai_acp_client::KiroAcpPersona"
+
+# Do not serve jupyterlab-git requests for the shared project storage folder.
+# Patterns are matched with fnmatch against the path relative to the server root.
+c.JupyterLabGit.excluded_paths = ["shared", "shared/*"]

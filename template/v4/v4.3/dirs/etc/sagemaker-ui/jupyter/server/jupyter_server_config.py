@@ -38,3 +38,7 @@ except:
 c.SchedulerApp.scheduler_class = SageMakerUnifiedStudioScheduler
 c.SchedulerApp.environment_manager_class = SagemakerEnvironmentManager
 c.SchedulerApp.job_files_manager_class = SageMakerJobFilesManager
+
+# Do not serve jupyterlab-git requests for the shared project storage folder.
+# Patterns are matched with fnmatch against the path relative to the server root.
+c.JupyterLabGit.excluded_paths = ["shared", "shared/*"]
