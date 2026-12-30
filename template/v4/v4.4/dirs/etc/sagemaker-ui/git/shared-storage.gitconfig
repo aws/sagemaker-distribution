@@ -1,0 +1,4 @@
+# Included by the SageMaker UI start scripts (GIT_CONFIG_* includeIf.gitdir) for git
+# repositories under shared project storage: client hooks in those repositories do not run.
+[core]
+	hooksPath = /dev/null

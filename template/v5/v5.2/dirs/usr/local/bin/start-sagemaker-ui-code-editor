@@ -3,12 +3,26 @@ set -e
 
 # Default git configuration for shared project storage. GIT_CONFIG_* entries override repo
 # and global config files (git 2.31+). New entries are appended after any already set.
+# fsmonitor is off for every repo. Hooks are off only for repos under shared storage, through
+# an include matched on both the home path and the file-system mount behind it.
 _git_cfg_n="${GIT_CONFIG_COUNT:-0}"
 [[ "$_git_cfg_n" =~ ^[0-9]+$ ]] || _git_cfg_n=0
+_git_shared_cfg=/etc/sagemaker-ui/git/shared-storage.gitconfig
 export "GIT_CONFIG_KEY_${_git_cfg_n}=core.fsmonitor" "GIT_CONFIG_VALUE_${_git_cfg_n}=false"
-export "GIT_CONFIG_KEY_$((_git_cfg_n + 1))=core.hooksPath" "GIT_CONFIG_VALUE_$((_git_cfg_n + 1))=/dev/null"
-export GIT_CONFIG_COUNT=$((_git_cfg_n + 2))
-unset _git_cfg_n
+_git_cfg_n=$((_git_cfg_n + 1))
+if [[ -f "$_git_shared_cfg" ]]; then
+  for _git_shared_dir in /home/sagemaker-user/shared /mnt/custom-file-systems; do
+    export "GIT_CONFIG_KEY_${_git_cfg_n}=includeIf.gitdir:${_git_shared_dir}/**.path" \
+      "GIT_CONFIG_VALUE_${_git_cfg_n}=${_git_shared_cfg}"
+    _git_cfg_n=$((_git_cfg_n + 1))
+  done
+else
+  # Include file missing (for example removed in a derived image): keep hooks off for every repo.
+  export "GIT_CONFIG_KEY_${_git_cfg_n}=core.hooksPath" "GIT_CONFIG_VALUE_${_git_cfg_n}=/dev/null"
+  _git_cfg_n=$((_git_cfg_n + 1))
+fi
+export GIT_CONFIG_COUNT=$_git_cfg_n
+unset _git_cfg_n _git_shared_cfg _git_shared_dir
 
 export PERSISTENT_VOLUME_EXTENSIONS_DIR="/home/sagemaker-user/sagemaker-code-editor-server-data/extensions"
 export IMAGE_EXTENSIONS_DIR="/opt/amazon/sagemaker/sagemaker-ui-code-editor-server-data/extensions"
